@@ -1,0 +1,50 @@
+{
+  "name": "bridge",
+  "version": "1.0.0",
+  "description": "Unified MCP 'bridge' installed on every agent (Claude, Codex, Agy) for full bidirectional agent-to-agent delegation: the host agent can route any task to any other agent.",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "bridge": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "node --loader ts-node/esm src/server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "codex",
+    "openai",
+    "ai-agents",
+    "code-review"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "better-sqlite3": "^11.8.0",
+    "dotenv": "^16.4.7",
+    "openai": "^4.77.0",
+    "playwright-core": "^1.61.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

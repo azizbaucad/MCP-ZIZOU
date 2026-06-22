@@ -1,0 +1,28 @@
+# docker-compose for claude-codex-bridge.
+#
+# An MCP stdio server is normally launched per-session by the client
+# (`docker run -i`), not run as a background daemon. This compose file is a
+# convenience for BUILDING the image and for interactive manual testing:
+#
+#   docker compose build
+#   docker compose run --rm claude-codex-bridge   # interactive stdio session
+#
+# Secrets come from a local `.env` file (see .env.example); they are NOT baked
+# into the image.
+
+services:
+  claude-codex-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: claude-codex-bridge:latest
+    env_file:
+      - .env
+    environment:
+      WORKSPACE_ROOT: /workspace
+    # Mount the repository you want the file-reading tools to access.
+    volumes:
+      - ./:/workspace:ro
+    # Keep stdin open for the stdio transport during `docker compose run`.
+    stdin_open: true
+    tty: false

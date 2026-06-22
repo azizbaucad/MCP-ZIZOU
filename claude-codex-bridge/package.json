@@ -1,0 +1,49 @@
+{
+  "name": "claude-codex-bridge",
+  "version": "1.0.0",
+  "description": "A production-ready MCP server that lets Claude Code delegate tasks to Codex (OpenAI) and receive structured responses. Claude stays the orchestrator and final decision maker; Codex acts as a secondary coding/review agent.",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "claude-codex-bridge": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "node --loader ts-node/esm src/server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "codex",
+    "openai",
+    "ai-agents",
+    "code-review"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "dotenv": "^16.4.7",
+    "openai": "^4.77.0",
+    "playwright-core": "^1.61.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

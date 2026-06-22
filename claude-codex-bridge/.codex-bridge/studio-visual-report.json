@@ -1,0 +1,112 @@
+{
+  "tool": "visual_test (dist build)",
+  "target": "http://localhost:3001/studio",
+  "pageStatus": 200,
+  "title": "Kitia — From one sentence to a useful working kit",
+  "timestamp": "2026-06-16T23:18:20.563Z",
+  "layout": {
+    "viewport": 1536,
+    "asideCount": 1,
+    "elementsRail": {
+      "cls": "mb-4 lg:mb-0 lg:col-start-1 lg:row-start-1 lg:self-start",
+      "box": {
+        "x": 182,
+        "y": 113,
+        "w": 232,
+        "left": 182,
+        "right": 414,
+        "top": 113,
+        "bottom": 347
+      },
+      "label": "ElementsPolishAttach documentsNew univer"
+    },
+    "promptForm": {
+      "x": 438,
+      "y": 313,
+      "w": 916,
+      "left": 438,
+      "right": 1354,
+      "top": 313,
+      "bottom": 433
+    },
+    "emptyState": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "left": 0,
+      "right": 1536,
+      "top": 0,
+      "bottom": 1038
+    },
+    "bands": [
+      {
+        "maxw": "max-w-[1200px]",
+        "grid": false,
+        "box": {
+          "x": 168,
+          "y": 0,
+          "w": 1200,
+          "left": 168,
+          "right": 1368,
+          "top": 0,
+          "bottom": 56
+        }
+      },
+      {
+        "maxw": "max-w-[1236px]",
+        "grid": true,
+        "box": {
+          "x": 150,
+          "y": 57,
+          "w": 1236,
+          "left": 150,
+          "right": 1386,
+          "top": 57,
+          "bottom": 443
+        }
+      },
+      {
+        "maxw": "max-w-[1236px]",
+        "grid": true,
+        "box": {
+          "x": 150,
+          "y": 443,
+          "w": 1236,
+          "left": 150,
+          "right": 1386,
+          "top": 443,
+          "bottom": 1038
+        }
+      }
+    ]
+  },
+  "alignment": {
+    "promptBand": {
+      "x": 150,
+      "y": 57,
+      "w": 1236,
+      "left": 150,
+      "right": 1386,
+      "top": 57,
+      "bottom": 443
+    },
+    "resultBand": {
+      "x": 150,
+      "y": 443,
+      "w": 1236,
+      "left": 150,
+      "right": 1386,
+      "top": 443,
+      "bottom": 1038
+    },
+    "leftDelta": 0,
+    "rightDelta": 0,
+    "note": "prompt vs result content band edge deltas (px); ~0 = aligned"
+  },
+  "screenshot": "C:\\Users\\Precision\\Desktop\\MCP\\claude-codex-bridge\\.codex-bridge\\screenshots\\studio-official-1781651900103.png",
+  "verdict": {
+    "elementsRailRendered": true,
+    "elementsRailSideBySide": true,
+    "promptResultAligned": true
+  }
+}

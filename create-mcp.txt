@@ -1,0 +1,277 @@
+Create a production-ready MCP (Model Context Protocol) server named:
+
+claude-codex-bridge
+
+Goal:
+Allow Claude Code to delegate tasks to Codex (OpenAI) and receive structured responses through MCP tools.
+
+Architecture:
+- Claude Code acts as the primary orchestrator.
+- The MCP server acts as a bridge.
+- Codex acts as a secondary coding/review agent.
+- Claude remains the final decision maker.
+- Codex never writes directly to the repository unless explicitly requested.
+
+Tech stack:
+- TypeScript
+- Node.js 22+
+- @modelcontextprotocol/sdk
+- Zod
+- OpenAI SDK
+- Support both:
+  - OpenAI Responses API
+  - Codex CLI execution mode (optional fallback)
+
+Project structure:
+
+claude-codex-bridge/
+├── src/
+│   ├── server.ts
+│   ├── tools/
+│   │   ├── askCodex.ts
+│   │   ├── reviewCode.ts
+│   │   ├── generatePatch.ts
+│   │   ├── compareAnswers.ts
+│   │   └── runTask.ts
+│   ├── services/
+│   │   ├── openaiService.ts
+│   │   └── codexCliService.ts
+│   ├── config/
+│   │   └── env.ts
+│   └── types/
+├── package.json
+├── tsconfig.json
+├── .env.example
+├── README.md
+
+Requirements:
+
+1. MCP Server
+
+Create a fully functional MCP server using:
+
+@modelcontextprotocol/sdk
+
+with stdio transport.
+
+Server metadata:
+
+name: claude-codex-bridge
+version: 1.0.0
+
+2. Implement MCP tools
+
+Tool: ask_codex
+
+Input:
+
+{
+  "prompt": "string",
+  "workspace": "optional string"
+}
+
+Behavior:
+- Send prompt to Codex/OpenAI.
+- Return raw response.
+
+Output:
+
+{
+  "response": "..."
+}
+
+--------------------------------------------------
+
+Tool: review_code
+
+Input:
+
+{
+  "files": ["file1.ts","file2.ts"],
+  "question": "Review this implementation"
+}
+
+Behavior:
+- Read file contents.
+- Send code + question to Codex.
+- Return:
+  - issues
+  - risks
+  - recommendations
+
+Output:
+
+{
+  "summary": "...",
+  "issues": [],
+  "recommendations": []
+}
+
+--------------------------------------------------
+
+Tool: generate_patch
+
+Input:
+
+{
+  "task": "Add JWT authentication",
+  "files": [...]
+}
+
+Behavior:
+- Generate unified diff only.
+- Never modify files.
+- Return git patch format.
+
+Output:
+
+{
+  "patch": "diff --git ..."
+}
+
+--------------------------------------------------
+
+Tool: compare_answers
+
+Input:
+
+{
+  "claudeAnswer": "...",
+  "codexAnswer": "..."
+}
+
+Behavior:
+- Compare both answers.
+- Identify:
+  - agreements
+  - contradictions
+  - missing points
+  - final synthesis
+
+Output:
+
+{
+  "agreements": [],
+  "differences": [],
+  "missingPoints": [],
+  "synthesis": "..."
+}
+
+--------------------------------------------------
+
+Tool: run_task
+
+Input:
+
+{
+  "task": "..."
+}
+
+Behavior:
+- Delegate task to Codex.
+- Return structured execution report.
+
+Output:
+
+{
+  "result": "...",
+  "notes": []
+}
+
+3. OpenAI Integration
+
+Use latest OpenAI SDK.
+
+Configuration:
+
+OPENAI_API_KEY=
+
+Implement:
+
+class OpenAIService
+
+Methods:
+
+ask(prompt)
+reviewCode(...)
+generatePatch(...)
+runTask(...)
+
+Use GPT-5 Codex-capable model if available.
+
+4. Codex CLI fallback
+
+Create service:
+
+CodexCliService
+
+Capabilities:
+
+- Detect if codex executable exists.
+- Execute:
+
+codex exec "<prompt>"
+
+- Capture stdout/stderr.
+- Timeout protection.
+- Return structured result.
+
+If OpenAI API unavailable:
+fallback automatically to Codex CLI.
+
+5. Security
+
+Implement:
+
+- Prompt size limits.
+- Timeout limits.
+- File read restrictions.
+- Workspace sandbox validation.
+- Error handling.
+- Structured logs.
+
+6. Developer Experience
+
+Generate:
+
+- Complete README
+- Installation instructions
+- Claude Code MCP configuration example
+
+Example:
+
+{
+  "mcpServers": {
+    "claude-codex-bridge": {
+      "command": "node",
+      "args": ["dist/server.js"]
+    }
+  }
+}
+
+7. Quality Requirements
+
+Produce:
+- Clean architecture
+- SOLID principles
+- Strong typing
+- Production-grade error handling
+- Comprehensive comments
+- Ready to build with:
+
+npm install
+npm run build
+npm start
+
+8. Bonus Features
+
+Add optional tools:
+
+consensus_review
+multi_agent_review
+security_review
+performance_review
+
+where Claude can ask Codex for specialized audits.
+
+Generate the complete project including all TypeScript source files, package.json, tsconfig.json, environment configuration, README, and MCP tool registrations.
