@@ -22,6 +22,7 @@ import { registerMultiAgentReview } from "./multiAgentReview.js";
 
 // Account usage / quota
 import { registerAgyUsage } from "./agyUsage.js";
+import { registerElevenLabs } from "./elevenLabs.js";
 
 // Browser / live visual testing tools
 import {
@@ -53,6 +54,7 @@ export function registerAllTools(server: McpServer): void {
 
   // Account usage / quota
   registerAgyUsage(server);
+  registerElevenLabs(server);
 
   // Browser / live visual testing tools
   registerBrowserNavigate(server);
@@ -78,6 +80,12 @@ export const TOOL_NAMES = [
   "consensus_review",
   "multi_agent_review",
   "agy_usage",
+  "elevenlabs_status",
+  "elevenlabs_account_status",
+  "elevenlabs_list_voices",
+  "elevenlabs_synthesize",
+  "elevenlabs_synthesize_batch",
+  "elevenlabs_wait_for_assets",
   "browser_navigate",
   "browser_act",
   "browser_inspect",

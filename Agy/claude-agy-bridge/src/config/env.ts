@@ -156,6 +156,43 @@ const EnvSchema = z.object({
   // waiting for the conversation DB to be written.
   captureGraceMs: intFromEnv(8_000, 0),
 
+  // ── ElevenLabs voice generation (explicit, opt-in) ───────────────────────
+  // The API key is intentionally optional. Status/inventory remains useful
+  // without it; synthesis returns a typed NO_BACKEND result instead of using
+  // an operating-system voice.
+  elevenLabsApiKey: optionalString,
+  elevenLabsApiKeyFile: z
+    .string()
+    .optional()
+    .transform((v) =>
+      path.resolve(
+        v && v.trim() !== ""
+          ? v.trim()
+          : path.join(os.homedir(), "Desktop", "ElevenlabsKey", "ElevenLabsKey.txt"),
+      ),
+    ),
+  elevenLabsApiBaseUrl: z
+    .string()
+    .optional()
+    .transform((v) =>
+      v && v.trim() !== "" ? v.trim().replace(/\/$/, "") : "https://api.elevenlabs.io/v1",
+    ),
+  elevenLabsOutputRoot: z
+    .string()
+    .optional()
+    .transform((v) =>
+      path.resolve(
+        v && v.trim() !== ""
+          ? v.trim()
+          : path.join(os.homedir(), "Desktop", "Suivi", "AI-Full-Movie"),
+      ),
+    ),
+  elevenLabsModelId: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.trim() !== "" ? v.trim() : "eleven_multilingual_v2")),
+  elevenLabsRequestTimeoutMs: intFromEnv(120_000, 1_000),
+
   // ── Browser automation (Playwright over system Chrome) ─────────────────────
   browserHeadless: boolFromEnv(false),
   browserChannel: z
@@ -198,6 +235,12 @@ function loadConfig(): Config {
     agentTimeoutMs: process.env.AGENT_TIMEOUT_MS,
     agentAutoRetries: process.env.AGENT_AUTO_RETRIES,
     captureGraceMs: process.env.CAPTURE_GRACE_MS,
+    elevenLabsApiKey: process.env.ELEVENLABS_API_KEY,
+    elevenLabsApiKeyFile: process.env.ELEVENLABS_API_KEY_FILE,
+    elevenLabsApiBaseUrl: process.env.ELEVENLABS_API_BASE_URL,
+    elevenLabsOutputRoot: process.env.ELEVENLABS_OUTPUT_ROOT,
+    elevenLabsModelId: process.env.ELEVENLABS_MODEL_ID,
+    elevenLabsRequestTimeoutMs: process.env.ELEVENLABS_REQUEST_TIMEOUT_MS,
     browserHeadless: process.env.BROWSER_HEADLESS,
     browserChannel: process.env.BROWSER_CHANNEL,
     browserExecutablePath: process.env.BROWSER_EXECUTABLE_PATH,

@@ -41,6 +41,12 @@ and this bridge is built around them:
 | `security_review` / `performance_review` | Focused specialized audits. |
 | `consensus_review` / `multi_agent_review` | Multi-pass / multi-angle reviews. |
 | `agy_usage` | Antigravity account usage & quota — backs `/usage-claude-agy`. |
+| `elevenlabs_status` | Read-only ElevenLabs configuration and local voice inventory. |
+| `elevenlabs_account_status` | Read-only account/quota check for the explicitly selected key file. |
+| `elevenlabs_list_voices` | Read-only discovery of available ElevenLabs voice IDs and labels. |
+| `elevenlabs_synthesize` | ElevenLabs MP3 synthesis into an allowlisted film folder. |
+| `elevenlabs_synthesize_batch` | Finite ordered voice batch for a film sequence. |
+| `elevenlabs_wait_for_assets` | Bounded, on-demand handoff check for expected voice files. |
 | `browser_navigate` / `browser_act` / `browser_inspect` / `browser_screenshot` / `browser_eval` / `browser_close` / `visual_test` | Live visual testing over the system Chrome (Playwright). |
 
 ### Sandbox / permission levels (`AGY_SANDBOX`)
@@ -109,6 +115,19 @@ quota endpoint returns them; see the note in *Known limitations*.
 
 See [`.env.example`](./.env.example) for every variable. Real environment
 variables (e.g. the `env` block in the MCP registration) always win over `.env`.
+
+### AGY / ElevenLabs film workflow
+
+The existing registered AGY bridge now exposes a finite ElevenLabs adapter. It
+does not run a permanent watcher, scrape a browser, or fall back to an
+operating-system voice. The key is read on demand from `ELEVENLABS_API_KEY` or
+the local `ELEVENLABS_API_KEY_FILE` (defaulting to the user's local key-file
+location) and is never returned by a tool or written to project documentation.
+Use `elevenlabs_synthesize_batch` for an ordered voice lot, then call
+`elevenlabs_wait_for_assets` only when that handoff needs checking; its timeout
+ends the check automatically. The output root defaults to
+`C:/Users/Precision/Desktop/Suivi/AI-Full-Movie`; every project path is checked
+to remain below that root and existing files are never overwritten.
 
 ## How `/usage-claude-agy` gets the quota bars
 
